@@ -4,8 +4,7 @@ import asyncio
 
 class AbstractModel:
     @abc.abstractmethod
-    def compute(self):
-        ...
+    def compute(self): ...
 
 
 class Handler:
@@ -19,4 +18,4 @@ class Handler:
         # Тест проверяет, что время исполнения одной корутины handle_request не слишком сильно
         # отличается от времени исполнения нескольких таких корутин, запущенных конкурентно.
         #
-        # YOU CODE GOES HERE
+        await asyncio.to_thread(self._model.compute)

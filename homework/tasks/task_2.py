@@ -1,3 +1,6 @@
+import asyncio
+
+
 async def magic_func() -> int:
     return 42
 
@@ -5,4 +8,6 @@ async def magic_func() -> int:
 async def fix_this_code() -> int:
     # С этой функцией что-то не так, необходимо разобраться что именно и починить её.
     # FIX THIS CODE
-    return magic_func()
+    coro = magic_func()
+    task = asyncio.create_task(coro)
+    return await task
